@@ -1,0 +1,34 @@
+# CrossTL translation matrix: Slang to WGSL
+
+Measured on commit [`f27c005`](https://github.com/CrossGL/crosstl/commit/f27c00581a95d2aefcf4b179414b1179211b1895) at 2026-12-24T23:47:06Z by the [Coverage workflow](https://github.com/CrossGL/crosstl/actions/workflows/coverage.yml). CrossTL translated each native Slang probe whose feature WGSL has too straight to WGSL, and naga checked the result. Its compute probes also ran on a runtime. [COVERAGE.md](../COVERAGE.md#translation-matrix) describes the matrix and has every other cell.
+
+Score 97.7 %: 379 supported, 3 refused, 6 wrong, 1 untested.
+
+## Gaps
+
+<details>
+<summary>9 gaps: 3 refused, 6 wrong</summary>
+
+Wrong, by cause:
+
+- `incorrect type passed to workgroupUniformLoad`: `workgroupUniformLoad`
+- `on vulkan-lavapipe as SPIR-V from slangc and naga, the translation computes different results from the native probe`: `QuadReadLaneAt`
+- `the translation loses Decoration.Centroid`: `centroid-interpolation`
+- `the translation loses Decoration.Flat`: `flat-interpolation`
+- `the translation loses Decoration.NoPerspective`: `noperspective-interpolation`
+- `the translation loses Decoration.Sample, Capability.SampleRateShading`: `sample-interpolation`
+
+Refused, by diagnostic:
+
+- `project.translate.relative-vertex-id-unsupported: RelativeVertexIdUnsupportedError: gl_RelativeVertexID (Direct3D SV_VertexID): vertex entry point '<probe>' reads it, which excludes the draw's base vertex while the target's vertex index includes it, and WGSL has no base vertex built-in value to subtract; declare source_options={'zero_base_vertex': True} if every draw has a zero base v`: `vertex-index`
+- `project.translate.wgsl-foreign-builtin-call: WGSLForeignBuiltinCallError: WGSL target cannot lower the call to fabs(): fabs is a built-in function of another language, and WGSL declares no built-in function of that name (target wgsl) [project.translate.wgsl-foreign-builtin-call]`: `fabs`
+- `project.translate.wgsl-refused: WGSLRefusal: WGSL target does not support storage buffer helper buffer_dimensions yet`: `runtime-array-length`
+
+</details>
+
+<details>
+<summary>1 untested: function 1</summary>
+
+- `the target's own probe is rejected: error: no definition in scope for identifier: 'subgroupElect'`: `WaveIsFirstLane`
+
+</details>
